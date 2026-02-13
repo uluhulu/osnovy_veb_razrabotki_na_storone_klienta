@@ -1,0 +1,248 @@
+/* Базовые цвета для светлой темы (Light) */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1f2937;
+    --primary: #570df8;
+    --secondary: #f000b8;
+    --accent: #37cdbe;
+    --neutral: #3d4451;
+    --base-200: #f2f2f2;
+}
+
+/* Цвета для темной темы (Dracula) */
+[data-theme="dark"] {
+    --bg-color: #282a36;
+    --text-color: #f8f8f2;
+    --primary: #ff79c6;
+    --secondary: #bd93f9;
+    --accent: #8be9fd;
+    --neutral: #44475a;
+    --base-200: #1d1e26;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 0;
+    font-family: sans-serif;
+    padding: 0 20px;
+}
+header {
+    background-color: var(--base-200);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.theme-toggle {
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--neutral);
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+/* Контейнер для всех уведомлений */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+/* Базовый стиль уведомления */
+.toast {
+    min-width: 250px;
+    max-width: 350px;
+    padding: 16px;
+    border-radius: 8px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    
+    /* Анимация появления */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Класс для отображения (плавный вход) */
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Стили типов */
+.toast--success { background-color: #2e7d32; } /* Насыщенный зеленый */
+.toast--error { background-color: #d32f2f; }   /* Насыщенный красный */
+
+/* Кнопка закрытия */
+.toast__close {
+    background: none;
+    border: none;
+    color: currentColor;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    opacity: 0.8;
+    padding: 0 5px;
+}
+
+.toast__close:hover { opacity: 1; }
+
+/* Адаптивность (RWD) */
+@media (max-width: 480px) {
+    .toast-container {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+    }
+    .toast {
+        max-width: none;
+        min-width: 0;
+    }
+}
+
+.loader {
+    display: block !important;
+    visibility: visible !important;
+    border: 5px solid #ccc;
+    border-top: 5px solid #27ae60; /* Сделаем его зеленым для заметности */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 50px auto;
+}
+
+/* Описание анимации вращения */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.gallery-container {
+    display: grid;
+    /* Создаем ровно 4 колонки одинаковой ширины */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    margin-top: 20px;
+}
+.gallery-item {
+    display: flex;
+    flex-direction: column; /* Контент идет сверху вниз */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+    /* Чтобы все карточки в ряду были одной высоты */
+    height: 100%; 
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px; /* Фиксированная высота для всех изображений */
+    /* Главное свойство: картинка заполняет блок, лишнее обрезается, пропорции сохраняются */
+    object-fit: cover; 
+    display: block;
+}
+.gallery-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Позволяет текстовому блоку занимать всё свободное место */
+}
+
+.gallery-info p {
+    margin: 5px 0;
+    /* Если текста слишком много, можно ограничить его (опционально) */
+    word-break: break-word; 
+}
+
+.gallery-actions {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.btn-refresh {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn-refresh:hover {
+    background-color: #2980b9;
+}
+
+.btn-refresh:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 1024px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+#tempForm {
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.field-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field-box label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.field-box input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-submit {
+    background-color: #2e7d32;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-submit:disabled {
+    background-color: #a5d6a7; /* Бледный цвет */
+    cursor: wait;             /* Курсор ожидания */
+    transform: none;          /* Убираем эффекты наведения */
+}
+
+input:read-only {
+    background-color: #f5f5f5;
+    color: #888;
+}
