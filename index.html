@@ -4,16 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
     <title>ATV excursions Sysoeva</title>
+</head>
 
 <body>
     <header class="header">
         <div class="container container__header">
-            <a href="index.html" class="logo">
-                <img src="images/logo.png" alt="Логотип CF Moto">
-            </a>
             <div class="header-links">
                 <nav>
                     <a href="#">Маршруты</a>
@@ -22,14 +19,58 @@
                     <a href="#">Контакты</a>
                     <a href="#">Забронировать</a>
                 </nav>
-                <div class="header-phone">
-                    <a href="tel:+79283332645">+7 928 333 26 45</a>
-                    <button>
-                        Перезвоните мне
+
+                <div class="header-auth">
+                    <button type="button" class="btn-register" onclick="openModal()">
+                        Регистрация
                     </button>
                 </div>
+
+                <div class="header-phone">
+                    <a href="tel:+79283332645">+7 928 333 26 45</a>
+                    <button type="button"> Перезвоните мне
+                    </button>
+                </div>
+
+                <dialog id="myDialog">
+                    <div class="modal-content">
+                        <h2>Регистрация</h2>
+                        <form method="dialog" id="registrationForm" novalidate>
+                            <div class="field-box">
+                                <label for="username">ФИО <span class="required-text">(обязательно)</span></label>
+                                <input required type="text" id="username" name="username"
+                                    placeholder="Александр Сергеевич" aria-describedby="nameError">
+                                <div id="nameError" class="error-message" aria-live="polite" hidden></div>
+                            </div>
+
+                            <div class="field-box">
+                                <label for="email">Email <span class="required-text">(обязательно)</span></label>
+                                <input required type="email" id="email" name="email" placeholder="mail@example.com"
+                                    aria-describedby="emailError">
+                                <div id="emailError" class="error-message" aria-live="polite" hidden></div>
+                            </div>
+
+                            <div class="field-box">
+                                <label for="passwordField">Пароль <span
+                                        class="required-text">(обязательно)</span></label>
+                                <input required minlength="6" type="password" id="passwordField" name="password"
+                                    placeholder="Минимум 6 символов" aria-describedby="passError">
+                                <div id="passError" class="error-message" aria-live="polite" hidden></div>
+                            </div>
+
+                            <div class="modal-actions">
+                                <button type="button" id="togglePass" class="btn-text">
+                                    Показать пароль
+                                </button>
+                                <button type="submit" class="btn-text">Зарегистрироваться</button>
+                                <button type="button" class="btn-text" onclick="closeModal()">Закрыть</button>
+                            </div>
+                        </form>
+                    </div>
+                </dialog>
             </div>
-            <button class="burger_menu">
+
+            <button class="burger_menu" type="button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path
                         d="M19.2188 9.21875H0.78125C0.349766 9.21875 0 9.56852 0 10C0 10.4315 0.349766 10.7812 0.78125 10.7812H19.2188C19.6502 10.7812 20 10.4315 20 10C20 9.56852 19.6502 9.21875 19.2188 9.21875Z"
@@ -44,3 +85,127 @@
             </button>
         </div>
     </header>
+
+    <script>
+        function validateField(input) {
+            const errorId = input.getAttribute('aria-describedby');
+            if (!errorId) return;
+
+            const errorElement = document.getElementById(errorId);
+            if (!errorElement) return;
+
+            if (!input.validity.valid) {
+                let message;
+                if (input.validity.valueMissing) {
+                    message = 'Это поле обязательно для заполнения';
+                } else if (input.validity.typeMismatch) {
+                    message = 'Введите корректный адрес почты';
+                } else if (input.validity.tooShort) {
+                    message = `Минимум ${input.minLength} символов (сейчас ${input.value.length})`;
+                } else {
+                    message = input.validationMessage;
+                }
+
+                input.setAttribute('aria-invalid', 'true');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            } else {
+                input.setAttribute('aria-invalid', 'false');
+                errorElement.textContent = '';
+                errorElement.style.display = 'none';
+            }
+        }
+        /* eslint-disable no-unused-vars */
+        function openModal() {
+            const dialog = document.getElementById('myDialog');
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.reset();
+                form.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+                form.querySelectorAll('input').forEach(input => {
+                    input.setAttribute('aria-invalid', 'false');
+                });
+            }
+            if (dialog) dialog.showModal();
+        }
+
+        function closeModal() {
+            const dialog = document.getElementById('myDialog');
+            if (dialog) dialog.close();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registrationForm');
+            const dialog = document.getElementById('myDialog');
+            const modalContent = document.querySelector('.modal-content');
+            const passInput = document.getElementById('passwordField');
+            const toggleBtn = document.getElementById('togglePass');
+
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    passInput.type = 'text';
+                    toggleBtn.textContent = 'Скрыть пароль';
+                });
+
+                window.addEventListener('pointerup', () => {
+                    if (passInput.type === 'text') {
+                        passInput.type = 'password';
+                        toggleBtn.textContent = 'Показать пароль';
+                    }
+                });
+            }
+
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+
+            if (modalContent) {
+                modalContent.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                });
+            }
+
+            if (form) {
+                const inputs = form.querySelectorAll('input');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => validateField(input));
+                    input.addEventListener('input', () => {
+                        if (input.getAttribute('aria-invalid') === 'true') {
+                            validateField(input);
+                        }
+                    });
+                });
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let isFormValid = true;
+                    let firstInvalidField = null;
+
+                    inputs.forEach(input => {
+                        validateField(input);
+                        if (!input.validity.valid) {
+                            isFormValid = false;
+                            if (!firstInvalidField) firstInvalidField = input;
+                        }
+                    });
+
+                    if (!isFormValid) {
+                        if (firstInvalidField) firstInvalidField.focus();
+                    } else {
+                        const formData = new FormData(form);
+                        const data = Object.fromEntries(formData.entries());
+                        console.table(data);
+                        dialog.close();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

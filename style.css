@@ -1,0 +1,253 @@
+/* 1. Исправленный импорт шрифтов (объединен в один запрос) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Open+Sans:wght@300..800&family=Red+Hat+Text:wght@300..700&display=swap');
+
+:root {
+  --blue: #037E8C;
+  --black: #121214;
+  --dark: #373737;
+  --white: #FFFFFF;
+  --lightgrey: #F4F4F4;
+  --grey: #373737;
+  --white-opacity: rgba(255, 255, 255, 0.4);
+  --grey-opacity: rgba(196, 196, 196, 0.4);
+}
+
+/* 2. Универсальные селекторы */
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 3. Утилиты и Хедер */
+.BlueTextColor { color: var(--blue); }
+.burger_menu { display: none; }
+
+#myDialog h2 {
+    font-size: 3.2rem;       
+    font-weight: 700;     
+    text-align: center;     
+    margin-bottom: 25px;     
+    color: var(--white);     
+    text-transform: uppercase; 
+    letter-spacing: 1px;     
+}
+
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.header {
+  width: 100%;
+  padding-top: 12px;
+  position: absolute;
+  top: 0;
+}
+
+.logo {
+  width: 111px;
+  height: 142px;
+}
+
+.header-links {
+  display: flex;
+  gap: 58px;
+  padding-top: 21px;
+}
+
+.header-links nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 50px;
+  padding-top: 3px;
+}
+
+.header-links nav a {
+  font-weight: 500;
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: .3s color;
+}
+
+.header-links nav a:last-of-type,
+.header-links nav a:hover {
+  color: var(--blue);
+}
+
+.header-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+}
+
+.header-phone a {
+  position: relative;
+  font-size: 2.0rem;
+  color: var(--white);
+  font-weight: 500;
+  text-decoration: none;
+  transition: .3s color;
+}
+
+.header-phone a:hover { color: var(--blue); }
+
+.header-phone a::before {
+  content: '';
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-image: url(../images/phone.svg);
+  background-size: contain;
+  position: absolute;
+  top: 3px;
+  left: -27px;
+}
+
+.header-phone a:hover::before {
+  background-image: url(../images/phone_blue.svg);
+}
+
+.header-phone button {
+  font-size: 1.4rem;
+  color: var(--white);
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background-color: var(--white-opacity);
+  border: none;
+  cursor: pointer;
+  transition: .3s all;
+}
+
+.header-phone:hover button {
+  background-color: var(--white);
+  color: var(--dark);
+}
+
+/* 4. Модальное окно и Форма */
+#myDialog {
+  margin: auto;
+  width: 90%;
+  max-width: 600px;
+  border: 2px solid var(--blue);
+  border-radius: 15px;
+  background-color: var(--black);
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(3, 126, 140, 0.5);
+  color: var(--white);
+}
+
+#myDialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(3px);
+}
+
+.field-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.field-box label {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.field-box input {
+  width: 100%;
+  padding: 20px 15px;
+  background: #1a1a1c;
+  border: 1px solid var(--white-opacity);
+  border-radius: 10px;
+  color: var(--white);
+  font-size: 1.8rem;
+  outline: none;
+  transition: 0.3s all;
+}
+
+/* 5. Валидация (очищено от дублей) */
+.error-message {
+  font-size: 1.2rem;
+  color: #FF5252;
+  margin-top: 5px;
+  padding-left: 2px;
+  display: none; /* Скрыто по умолчанию */
+}
+
+/* Если JS поставил aria-invalid или используется системный :user-invalid */
+.field-box input[aria-invalid="true"],
+.field-box input:user-invalid {
+  border-color: #FF5252;
+  box-shadow: 0 0 8px rgba(255, 82, 82, 0.2);
+}
+
+.field-box input[aria-invalid="true"] ~ .error-message,
+.field-box input:user-invalid ~ .error-message {
+  display: block;
+}
+
+.required-text {
+  font-size: 1.2rem;
+  color: var(--blue);
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+/* 6. Кнопки в модалке */
+.modal-actions {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.2s all;
+}
+
+.btn-text:hover { opacity: 0.8; }
+.btn-text:active { color: var(--blue); }
+
+.btn-register {
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
